@@ -37,7 +37,7 @@ export interface HudSnapshot {
   targetsHit: number;
   muted: boolean;
   activeModelName: string;
-  modelSource: 'procedural' | 'repo' | 'local';
+  modelSource: 'procedural' | 'repo' | 'local' | 'drive';
   modelError: string | null;
   lastHitLabel: string | null;
 }

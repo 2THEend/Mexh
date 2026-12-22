@@ -12,6 +12,7 @@ When you connect this project to GitHub, upload your `.glb` (recommended) or `.g
 2. Open `src/game/modelRegistry.ts` and add a new entry pointing to `/models/mechs/my-mech.glb`.
    (Or just ask me after uploading and I will wire it up, adjust scale/rotation, and hook up any animations!)
 3. You can also preview any `.glb` file instantly from your computer using the **Models** button inside the game before uploading it.
+4. For **large models (25MB–90MB+)** that GitHub rejects on mobile/web uploads, open **Models → Google Drive** inside the game to upload and load them straight from your **`IRONFIELD Models`** Google Drive folder.
 
 ## Tips for Best Results
 

@@ -130,6 +130,9 @@ export default function App() {
           modelError={hud.modelError}
           onSelectEntry={handleSelectModelEntry}
           onPickLocalFile={handlePickLocalFile}
+          onLoadBlob={(blob, name, source) =>
+            engineRef.current ? engineRef.current.loadModelFromBlob(blob, name, source) : Promise.resolve(false)
+          }
           onClose={() => setHangarOpen(false)}
         />
       )}

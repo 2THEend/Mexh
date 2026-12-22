@@ -93,7 +93,7 @@ export class MechArenaEngine {
   private readonly maxHull = 100;
   private targetsHit = 0;
   private activeModelName = 'Vanguard Mk-I (Built-in)';
-  private modelSource: 'procedural' | 'repo' | 'local' = 'procedural';
+  private modelSource: 'procedural' | 'repo' | 'local' | 'drive' = 'procedural';
   private modelError: string | null = null;
   private lastHitLabel: string | null = null;
   private lastHitLabelTimer = 0;
@@ -510,11 +510,11 @@ export class MechArenaEngine {
     }
   }
 
-  async loadModelFromFile(file: File) {
+  async loadModelFromBlob(blob: Blob, displayName: string, source: 'local' | 'drive' = 'drive'): Promise<boolean> {
     if (this.localObjectUrl) {
       URL.revokeObjectURL(this.localObjectUrl);
     }
-    const objUrl = URL.createObjectURL(file);
+    const objUrl = URL.createObjectURL(blob);
     this.localObjectUrl = objUrl;
     this.modelError = null;
     try {
@@ -525,13 +525,19 @@ export class MechArenaEngine {
       this.mechRig.root.position.copy(this.playerPos);
       this.mechRig.root.rotation.y = this.motion.facingYaw;
       this.scene.add(this.mechRig.root);
-      this.activeModelName = file.name.replace(/\.(glb|gltf)$/i, '');
-      this.modelSource = 'local';
+      this.activeModelName = displayName.replace(/\.(glb|gltf)$/i, '');
+      this.modelSource = source;
       this.emitHudSnapshot();
+      return true;
     } catch {
-      this.modelError = 'Invalid .glb/.gltf file. Check that it exports cleanly from Blender or Sketchfab.';
+      this.modelError = 'Could not read this .glb/.gltf model. Check that it exports cleanly from Blender or Sketchfab.';
       this.emitHudSnapshot();
+      return false;
     }
+  }
+
+  async loadModelFromFile(file: File) {
+    return this.loadModelFromBlob(file, file.name, 'local');
   }
 
   // --- Game Loop & Software-WebGL Pacing ---
