@@ -1,0 +1,6 @@
+{
+  "name": "IRONFIELD",
+  "description": "A modular 3D mech proving ground built with Three.js, Rapier physics, procedural audio, and drop-in GLB model support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
